@@ -6,10 +6,10 @@ import '../../features/features.dart';
 class AppRouter {
   GoRouter get getRouter {
     return GoRouter(
-      initialLocation: RoutesConstants.home,
+      initialLocation: RoutesConstants.game,
       routes: [
         GoRoute(
-          path: RoutesConstants.home,
+          path: RoutesConstants.game,
           builder: (context, state) {
             return const GameScreen();
           },

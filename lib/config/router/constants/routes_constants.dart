@@ -1,3 +1,3 @@
 class RoutesConstants {
-  static const String home = '/game';
+  static const String game = '/game';
 }
