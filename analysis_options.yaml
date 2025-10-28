@@ -1,1 +1,5 @@
 include: package:flutter_lints/flutter.yaml
+
+formatter:
+  # Preserve trailing commas when they improve readability
+  trailing_commas: preserve
