@@ -14,6 +14,12 @@ class AppRouter {
             return const GameScreen();
           },
         ),
+        GoRoute(
+          path: RoutesConstants.endGame,
+          builder: (context, state) {
+            return const EndGameScreen();
+          },
+        ),
       ],
     );
   }
