@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shot_game_app/features/game/presentation/widgets/player_animation_widget.dart';
+import 'package:shot_game_app/services/animation/models/config_animation.dart';
 
 import '../../../domain/domain.dart';
 import '../widgets.dart';
@@ -7,28 +9,27 @@ class PlayerContainer extends StatelessWidget {
   const PlayerContainer({
     super.key,
     required this.player,
-    required this.isLoadingNewRound,
+    required this.showButton,
+    required this.configAnimation,
     required this.onPressed,
   });
 
   final Player player;
-  final bool isLoadingNewRound;
+  final bool showButton;
+  final ConfigAnimation configAnimation;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final double screenWidth = MediaQuery.of(context).size.width;
-
     return Stack(
       children: [
         Center(
-          child: Icon(
-            Icons.person,
-            size: screenWidth * 0.8,
+          child: PlayerAnimationWidget(
+            config: configAnimation,
           ),
         ),
         Visibility(
-          visible: !isLoadingNewRound,
+          visible: showButton,
           child: Center(
             child: ShotButton(
               onPressed: onPressed,

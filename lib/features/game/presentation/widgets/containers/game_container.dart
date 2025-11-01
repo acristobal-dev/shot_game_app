@@ -12,13 +12,18 @@ class GameContainer extends ConsumerWidget {
     final Player player1 = ref.watch(gameProvider).player1;
     final Player player2 = ref.watch(gameProvider).player2;
     final bool isLoadingNewRound = ref.watch(gameProvider).isLoadingNewRound;
+    final bool isShooting = ref.watch(gameProvider).isShooting;
+    final bool isBotTurn = ref.watch(gameProvider).currentPlayer is PlayerBot;
+
+    final bool showButton = !isLoadingNewRound && !isShooting && !isBotTurn;
 
     return Column(
       children: [
         Expanded(
           child: PlayerContainer(
             player: player1,
-            isLoadingNewRound: isLoadingNewRound,
+            showButton: showButton,
+            configAnimation: GameUtils.player1AnimationConfig,
             onPressed: () {
               ref.read(gameProvider.notifier).shoot(shootedPlayer: player1);
             },
@@ -28,7 +33,8 @@ class GameContainer extends ConsumerWidget {
         Expanded(
           child: PlayerContainer(
             player: player2,
-            isLoadingNewRound: isLoadingNewRound,
+            showButton: showButton,
+            configAnimation: GameUtils.player2AnimationConfig,
             onPressed: () {
               ref.read(gameProvider.notifier).shoot(shootedPlayer: player2);
             },
